@@ -188,14 +188,12 @@ h1 mark{background:linear-gradient(#FFD400,#FFD400) no-repeat left/100% 100%;ani
 .social svg{width:20px;height:20px;stroke:#FFD400;stroke-width:2}
 .talk form{grid-area:form;display:flex;flex-direction:column;gap:14px}
 .field{display:flex;flex-direction:column;align-items:stretch;gap:2px;background:#1C1C19;border:1.5px solid #3A3A35;border-radius:14px;padding:12px 16px 6px;transition:border-color .2s ease}
-.field:focus-within{border-color:#FFD400}
 .field>span{font-size:13px;font-weight:700;color:#FFD400}
 .talk select,.talk textarea{background-color:transparent;color:#fff;border:0;border-radius:6px;padding:0;font:600 16px/1.5 Manrope,sans-serif;width:100%}
 .talk select{min-height:40px;padding-right:32px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%23FFD400' stroke-width='2.5'%3E%3Cpath d='M1 1l6 6 6-6'/%3E%3C/svg%3E");background-position:right 2px center}
 .talk option{color:#0E0E0C;background:#fff}
 .talk textarea{min-height:120px;padding:6px 0}
 .talk .btn{margin-top:4px;min-height:60px}
-.talk :focus-visible{outline-color:#FFD400}
 @media(max-width:760px){.talk{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "form"}.social{padding-top:20px}}
 #contato.yellowbg .sec{padding-block:clamp(40px,7vw,96px);padding-inline:clamp(14px,4vw,64px)}
 @media(max-width:760px){.talk{display:flex;flex-direction:column;gap:0}.talk-head{display:contents}.talk h2{order:0}.talk .lead{order:1;margin:16px 0 24px}.talk form{order:2}.social{order:3;margin:0;justify-content:center;padding-top:20px}}
@@ -203,6 +201,24 @@ h1 mark{background:linear-gradient(#FFD400,#FFD400) no-repeat left/100% 100%;ani
 .social .zap{grid-column:1/-1}
 @media(max-width:760px){.social{justify-content:center}}
 .giant{font-size:min(21.5vw,270px)}
+
+/* contorno só para quem navega pelo teclado */
+.talk select,.talk textarea,.talk select:focus,.talk textarea:focus,.talk select:focus-visible,.talk textarea:focus-visible{outline:0;box-shadow:none;-webkit-tap-highlight-color:transparent}
+.talk a:focus-visible,.talk button:focus-visible{outline-color:#FFD400}
+.kb .field:focus-within{border-color:#FFD400}
+/* etapas: a linha amarela se preenche, depois número e texto */
+ol li{position:relative;border-top:2px solid #3A3A35}
+ol li::before{content:"";position:absolute;left:0;right:0;top:-2px;height:2px;background:#FFD400;transform-origin:left}
+.js li.st::before{transform:scaleX(0);transition:transform .7s cubic-bezier(.77,0,.175,1) var(--d,0ms)}
+.js li.st>*{opacity:0;transform:translateY(18px);transition:opacity .5s var(--ease-out),transform .5s var(--ease-out)}
+.js li.st>b{transition-delay:calc(var(--d,0ms) + 300ms)}
+.js li.st>h3{transition-delay:calc(var(--d,0ms) + 380ms)}
+.js li.st>p{transition-delay:calc(var(--d,0ms) + 450ms)}
+.js li.st.in::before{transform:scaleX(1)}
+.js li.st.in>*{opacity:1;transform:none}
+@media(max-width:600px){ol li{border-top-width:2px}}
+.js .perk.rv{transform:translateX(-28px)}
+.js .perk.rv.in{transform:none}
 </style>
 </head>
 <body>
@@ -245,7 +261,7 @@ h1 mark{background:linear-gradient(#FFD400,#FFD400) no-repeat left/100% 100%;ani
 <section id="diferenciais" class="wrap sec two"><h2>Por que trabalhar comigo</h2><div><div class="perk rv"><i></i><h3>Entrega em até 7 dias</h3><p>Você sabe desde o começo quando vai receber.</p></div><div class="perk rv"><i></i><h3>Pensado primeiro para seus clientes</h3><p>Começo entendendo quem é o seu cliente e o que ele procura.</p></div><div class="perk rv"><i></i><h3>O site é da sua empresa</h3><p>Domínio, arquivos e acessos ficam no nome da sua empresa.</p></div><div class="perk rv"><i></i><h3>Suporte depois da entrega</h3><p>Sigo por perto para ajustes e dúvidas depois que o site vai ao ar.</p></div></div></section>
 <section id="como-funciona" class="ink"><div class="wrap sec">
 <h2>Da primeira conversa <span>ao seu site no ar</span></h2>
-<ol><li class="rv"><b>01</b><h3>Conversa</h3><p>Uma conversa sem compromisso para entender o seu negócio e o que você precisa.</p></li><li class="rv"><b>02</b><h3>Prévia do seu site</h3><p>Preparo uma prévia para você ver como pode ficar.</p></li><li class="rv"><b>03</b><h3>Orçamento e contrato</h3><p>Você recebe o orçamento e o contrato com o que vai ser feito.</p></li><li class="rv"><b>04</b><h3>Ajustes e publicação</h3><p>Ajustamos os detalhes juntos e eu coloco o site no ar.</p></li><li class="rv"><b>05</b><h3>Suporte</h3><p>Depois da entrega, continuo disponível para ajustes e dúvidas.</p></li></ol>
+<ol><li class="st"><b>01</b><h3>Conversa</h3><p>Uma conversa sem compromisso para entender o seu negócio e o que você precisa.</p></li><li class="st"><b>02</b><h3>Prévia do seu site</h3><p>Preparo uma prévia para você ver como pode ficar.</p></li><li class="st"><b>03</b><h3>Orçamento e contrato</h3><p>Você recebe o orçamento e o contrato com o que vai ser feito.</p></li><li class="st"><b>04</b><h3>Ajustes e publicação</h3><p>Ajustamos os detalhes juntos e eu coloco o site no ar.</p></li><li class="st"><b>05</b><h3>Suporte</h3><p>Depois da entrega, continuo disponível para ajustes e dúvidas.</p></li></ol>
 </div></section>
 <section id="contato" class="yellowbg"><div class="wrap sec">
 <div class="talk rv">
@@ -287,6 +303,8 @@ form.addEventListener('submit',function(e){
   if(m)t+='\n'+m;
   if(window.va)window.va('event',{name:'clique_whatsapp',data:{local:'formulario'}});
   window.open('https://wa.me/5585921847089?text='+encodeURIComponent(t),'_blank','noopener')});
+d.addEventListener('keydown',function(e){if(e.key==='Tab')d.documentElement.classList.add('kb')});
+d.addEventListener('pointerdown',function(){d.documentElement.classList.remove('kb')});
 var fab=$('.fab'),contact=$('#contato');
 function onScroll(){fab.classList.toggle('off',window.scrollY<500||contact.getBoundingClientRect().top<window.innerHeight-60)}
 window.addEventListener('scroll',onScroll,{passive:true});window.addEventListener('resize',onScroll);onScroll();
@@ -294,6 +312,11 @@ if('IntersectionObserver'in window&&d.body.animate&&!matchMedia('(prefers-reduce
   d.documentElement.classList.add('js');
   var io=new IntersectionObserver(function(es){var n=0;es.forEach(function(e){if(e.isIntersecting){e.target.style.setProperty('--d',(n++*60)+'ms');e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
   d.querySelectorAll('.rv').forEach(function(n){io.observe(n)});
+  var next=0;
+  var po=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;
+    var now=performance.now(),at=Math.max(now,next);next=at+(e.target.classList.contains('st')?420:140);
+    e.target.style.setProperty('--d',Math.round(at-now)+'ms');e.target.classList.add('in');po.unobserve(e.target)})},{rootMargin:'0px 0px -10% 0px'});
+  d.querySelectorAll('li.st,.perk').forEach(function(n){io.unobserve(n);po.observe(n)});
   var draw=function(svg){
     svg.querySelectorAll('path,rect,circle').forEach(function(el,i){
       el.getAnimations().forEach(function(a){a.cancel()});
